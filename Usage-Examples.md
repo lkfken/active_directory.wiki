@@ -5,13 +5,23 @@ A sample script on showing how to use [active_directory](https://github.com/lkfk
     require 'yaml'
     require 'active_directory'
     require 'pp'
-    
+
+    # setting.yml content
+    # ---
+    # :host: ad.example.com
+    # :base: DC=example,DC=com
+    # :port: 389
+    # :auth:
+    #   :method: :simple
+
     settings = YAML::load_file('./config/setting.yml')
     
+    # add username and password to settings.
     settings[:auth].merge!(
         {:username => [ENV['USERNAME'], '@', ENV['USERDNSDOMAIN']].join,
          :password => ENV['PASSWORD']})
     
+    # connecting to Active Directory
     ActiveDirectory::Base.setup(settings)
     
     # is it connected/authenticated to AD?
